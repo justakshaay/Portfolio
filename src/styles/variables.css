@@ -1,0 +1,20 @@
+:root {
+  --canvas: #E5E5E5;
+  --ink: #0A0A0A;
+  --accent: #EB4A36;
+  --surface: #FAFAFA;
+  --muted-ink: rgba(10, 10, 10, 0.55);
+  --card-border: rgba(10, 10, 10, 0.08);
+  --card-border-strong: rgba(10, 10, 10, 0.24);
+  --backdrop: rgba(10, 10, 10, 0.36);
+
+  --font-display: 'Archivo Black', Impact, sans-serif;
+  --font-editorial: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+  --drawer-duration: 400ms;
+  --card-duration: 500ms;
+  --card-width: clamp(188px, 19.4vw, 252px);
+  --card-height: clamp(258px, 31.2vh, 336px);
+}

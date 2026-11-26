@@ -1,0 +1,278 @@
+@media (min-width: 768px) {
+
+  html,
+  body {
+    width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+  }
+}
+
+.portfolio-viewport {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  min-height: 600px;
+  overflow: hidden;
+  background-color: var(--canvas);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.portfolio-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 0;
+  width: 100%;
+}
+
+/* Central Vermilion Architectural Pillar */
+.central-pillar {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: clamp(220px, 22vw, 300px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.central-pillar__fill {
+  width: 100%;
+  height: 100%;
+  background-color: var(--accent);
+  transform-origin: top center;
+  will-change: transform;
+  animation: pillarDrop 0.5s var(--ease-editorial) 1s both;
+}
+
+@keyframes pillarDrop {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Three-Column Editorial Header */
+.editorial-header {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: start;
+  gap: 16px;
+  padding: 24px clamp(28px, 3vw, 40px) 0;
+  width: 100%;
+}
+
+.editorial-header__col {
+  font-family: var(--font-editorial);
+  font-size: clamp(11px, 0.85vw, 12px);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  color: var(--ink);
+  margin: 0;
+}
+
+.editorial-header__col--left {
+  justify-self: start;
+  text-align: left;
+}
+
+.editorial-header__col--center {
+  justify-self: center;
+  text-align: center;
+}
+
+.editorial-header__col--right {
+  justify-self: end;
+  text-align: right;
+}
+
+/* Swiss Crosshair Registration Markers (centering separated from rotation) */
+.crosshair-marker {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.crosshair-marker--left {
+  left: clamp(68px, 6.2vw, 108px);
+}
+
+.crosshair-marker--right {
+  right: clamp(68px, 6.2vw, 108px);
+}
+
+.crosshair-marker__glyph {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  animation: crosshairSpin 12s linear infinite;
+}
+
+.crosshair-marker__glyph::before,
+.crosshair-marker__glyph::after {
+  content: '';
+  position: absolute;
+  background-color: var(--ink);
+}
+
+.crosshair-marker__glyph::before {
+  left: 50%;
+  top: 0;
+  width: 1.25px;
+  height: 100%;
+  transform: translateX(-50%);
+}
+
+.crosshair-marker__glyph::after {
+  top: 50%;
+  left: 0;
+  height: 1.25px;
+  width: 100%;
+  transform: translateY(-50%);
+}
+
+@keyframes crosshairSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Edge Navigation Controls */
+.edge-nav-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.edge-nav-button--prev {
+  left: clamp(12px, 1.5vw, 24px);
+}
+
+.edge-nav-button--next {
+  right: clamp(12px, 1.5vw, 24px);
+}
+
+.edge-nav-button:hover:not(:disabled) {
+  background-color: var(--ink);
+  color: var(--surface);
+}
+
+.edge-nav-button:disabled {
+  opacity: 0.24;
+  cursor: not-allowed;
+}
+
+/* Circular Rotating Typographic Ring */
+.orbit-ring {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(-140px, -12vh, -80px);
+  transform: translateX(-50%);
+  width: clamp(360px, 40vw, 540px);
+  height: clamp(360px, 40vw, 540px);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.45;
+}
+
+.orbit-ring__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform-origin: center center;
+  will-change: transform;
+  animation: spin 18s linear infinite;
+}
+
+.orbit-ring__text {
+  font-family: var(--font-editorial);
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  fill: var(--ink);
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Utility Corner Control (Motion Toggle) */
+.utility-btn {
+  position: absolute;
+  bottom: 24px;
+  z-index: 5;
+  min-height: 36px;
+  padding: 6px 12px;
+  background-color: transparent;
+  border: 1px solid rgba(10, 10, 10, 0.22);
+  border-radius: 4px;
+  font-family: var(--font-editorial);
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.utility-btn--motion {
+  right: clamp(20px, 2.5vw, 36px);
+}
+
+.utility-btn:hover {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
