@@ -60,14 +60,13 @@
   }
 }
 
-/* Three-Column Editorial Header */
+/* Editorial Header */
 .editorial-header {
   position: relative;
   z-index: 5;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  align-items: start;
-  gap: 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
   padding: 24px clamp(28px, 3vw, 40px) 0;
   width: 100%;
 }
@@ -83,18 +82,7 @@
   margin: 0;
 }
 
-.editorial-header__col--left {
-  justify-self: start;
-  text-align: left;
-}
-
-.editorial-header__col--center {
-  justify-self: center;
-  text-align: center;
-}
-
 .editorial-header__col--right {
-  justify-self: end;
   text-align: right;
 }
 

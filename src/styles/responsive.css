@@ -24,9 +24,8 @@
   }
 
   .editorial-header {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto;
-    gap: 6px 10px;
+    display: flex;
+    justify-content: flex-end;
     padding: 16px 16px 0;
   }
 
@@ -35,25 +34,8 @@
     letter-spacing: 0.14em;
   }
 
-  .editorial-header__col--left {
-    grid-column: 1;
-    grid-row: 1;
-    justify-self: start;
-    text-align: left;
-  }
-
-  .editorial-header__col--center {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
-    text-align: right;
-  }
-
   .editorial-header__col--right {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-self: start;
-    text-align: left;
+    text-align: right;
     color: var(--ink);
   }
 
